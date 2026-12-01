@@ -1,0 +1,736 @@
+@baseUrl = https://localhost:5001
+@token = YOUR_JWT_TOKEN_HERE
+
+### Health check
+GET {{baseUrl}}/HealthCheck
+
+### ============================
+### Identity
+### ============================
+
+### RightsController
+GET {{baseUrl}}/rab/api/Rights/GetAll
+Authorization: Bearer {{token}}
+
+### ============================
+### AddressInfoController
+### Route prefix: /rab/api/AddressInfo/{action}
+### ============================
+
+### GetAll
+GET {{baseUrl}}/rab/api/AddressInfo/GetAll
+Authorization: Bearer {{token}}
+
+### GetFilteredByKeysAsyn
+GET {{baseUrl}}/rab/api/AddressInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+### GetOnConditionAsyn
+GET {{baseUrl}}/rab/api/AddressInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+### SaveAsyn
+POST {{baseUrl}}/rab/api/AddressInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### UpdateAsyn
+POST {{baseUrl}}/rab/api/AddressInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### SaveUpdateAsyn
+POST {{baseUrl}}/rab/api/AddressInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### BankAccInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/BankAccInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/BankAccInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/BankAccInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/BankAccInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/BankAccInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/BankAccInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### CommonCodeController
+### ============================
+
+GET {{baseUrl}}/rab/api/CommonCode/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/CommonCode/GetFilteredByKeysAsyn/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/CommonCode/GetOnConditionAsyn/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/CommonCode/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/CommonCode/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/CommonCode/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### CourseInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/CourseInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/CourseInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/CourseInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/CourseInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/CourseInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/CourseInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### DisciplineInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/DisciplineInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/DisciplineInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/DisciplineInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/DisciplineInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/DisciplineInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/DisciplineInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### EducationInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/EducationInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/EducationInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/EducationInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/EducationInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/EducationInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/EducationInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### EmployeeInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/EmployeeInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/EmployeeInfo/GetFilteredByKeysAsyn/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/EmployeeInfo/GetOnConditionAsyn/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/EmployeeInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/EmployeeInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/EmployeeInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### FamilyInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/FamilyInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/FamilyInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/FamilyInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/FamilyInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/FamilyInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/FamilyInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### ForeignVisitFamilyInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/ForeignVisitFamilyInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### ForeignVisitInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/ForeignVisitInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/ForeignVisitInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/ForeignVisitInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/ForeignVisitInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/ForeignVisitInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/ForeignVisitInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### LeaveInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/LeaveInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/LeaveInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/LeaveInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/LeaveInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/LeaveInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/LeaveInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### MedicalInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/MedicalInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MedicalInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MedicalInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/MedicalInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MedicalInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MedicalInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### MOServHistoryController
+### ============================
+
+GET {{baseUrl}}/rab/api/MOServHistory/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MOServHistory/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MOServHistory/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/MOServHistory/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MOServHistory/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MOServHistory/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### MotherOrgController
+### ============================
+
+GET {{baseUrl}}/rab/api/MotherOrg/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MotherOrg/GetFilteredByKeysAsyn/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MotherOrg/GetOnConditionAsyn/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/MotherOrg/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MotherOrg/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MotherOrg/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### MovementInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/MovementInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MovementInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/MovementInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/MovementInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MovementInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/MovementInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### NomineeInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/NomineeInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NomineeInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NomineeInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/NomineeInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NomineeInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NomineeInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### NoteSheetApproveInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/NoteSheetApproveInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NoteSheetApproveInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NoteSheetApproveInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/NoteSheetApproveInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NoteSheetApproveInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NoteSheetApproveInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### NoteSheetInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/NoteSheetInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NoteSheetInfo/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/NoteSheetInfo/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/NoteSheetInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NoteSheetInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/NoteSheetInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### PermPostingMotherOrgController
+### ============================
+
+GET {{baseUrl}}/rab/api/PermPostingMotherOrg/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PermPostingMotherOrg/GetFilteredByKeysAsyn/1/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PermPostingMotherOrg/GetOnConditionAsyn/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/PermPostingMotherOrg/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PermPostingMotherOrg/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PermPostingMotherOrg/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### PersonalInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/PersonalInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PersonalInfo/GetFilteredByKeysAsyn/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PersonalInfo/GetOnConditionAsyn/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/PersonalInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PersonalInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PersonalInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### PresentStatusInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/PresentStatusInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PresentStatusInfo/GetFilteredByKeysAsyn/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PresentStatusInfo/GetOnConditionAsyn/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/PresentStatusInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PresentStatusInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PresentStatusInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### ============================
+### PromotionInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/PromotionInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PromotionInfo/GetByEmployeeId/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/PromotionInfo/GetFilteredByKeysAsyn/ByKeys/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/PromotionInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PromotionInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/PromotionInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+DELETE {{baseUrl}}/rab/api/PromotionInfo/DeleteAsyn/1/1
+Authorization: Bearer {{token}}
+
+### ============================
+### RankConfirmationInfoController
+### ============================
+
+GET {{baseUrl}}/rab/api/RankConfirmationInfo/GetAll
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/RankConfirmationInfo/GetByEmployeeId/1
+Authorization: Bearer {{token}}
+
+GET {{baseUrl}}/rab/api/RankConfirmationInfo/GetFilteredByKeysAsyn/ByKeys/1/1
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/rab/api/RankConfirmationInfo/SaveAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/RankConfirmationInfo/UpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+POST {{baseUrl}}/rab/api/RankConfirmationInfo/SaveUpdateAsyn
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}

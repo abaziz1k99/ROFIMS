@@ -1,0 +1,20 @@
+
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+   <UserSecretsId>78770c3d-227a-4d1d-86b4-af8c30d051f5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rab.Data\rab.Data.csproj" />
+    <ProjectReference Include="..\rab.Interface\rab.Interface.csproj" />
+    <ProjectReference Include="..\rab.Logger\rab.Logger.csproj" />
+  </ItemGroup>
+
+</Project>
+
+

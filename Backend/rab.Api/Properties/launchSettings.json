@@ -1,0 +1,80 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      //"launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "EmailConnectionString": "endpoint=https://emailinfinity.unitedstates.communication.azure.com/;accesskey=6DfG389pbOdU6pPw6Qj55smnoZErFNjNhKVnAvCxJz9xr6O2G0M9JQQJ99AFACULyCpXjjMgAAAAAZCSTMML",
+        //"DbConnection": "Server=192.168.1.38;Database=rofims;User Id=sqladmin;Password=B@ngl@d3sh;Encrypt=false;TrustServerCertificate=false;MultipleActiveResultSets=true;",
+        "DbConnection": "Server=.;Database=rofims;Integrated Security=True;Encrypt=false;MultipleActiveResultSets=true;",
+        "TokenLive": "60",
+        "RefreshTokenLive": "10080"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5281/"
+    },
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "scalar/v1",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "EmailConnectionString": "endpoint=https://emailinfinity.unitedstates.communication.azure.com/;accesskey=6DfG389pbOdU6pPw6Qj55smnoZErFNjNhKVnAvCxJz9xr6O2G0M9JQQJ99AFACULyCpXjjMgAAAAAZCSTMML",
+        //"DbConnection": "Server=192.168.1.38;Database=rofims;User Id=sqladmin;Password=B@ngl@d3sh;Encrypt=false;TrustServerCertificate=false;MultipleActiveResultSets=true;",
+        "DbConnection": "Server=.;Database=rofims;Integrated Security=True;Encrypt=false;MultipleActiveResultSets=true;",
+        "TokenLive": "60",
+        "RefreshTokenLive": "10080"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7187;http://localhost:5281"
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
+      "environmentVariables": {
+        "EmailConnectionString": "endpoint=https://emailinfinity.unitedstates.communication.azure.com/;accesskey=6DfG389pbOdU6pPw6Qj55smnoZErFNjNhKVnAvCxJz9xr6O2G0M9JQQJ99AFACULyCpXjjMgAAAAAZCSTMML",
+        "DbConnection": "Server=192.168.1.38;Database=rofims;User Id=sqladmin;Password=B@ngl@d3sh;Encrypt=false;TrustServerCertificate=false;MultipleActiveResultSets=true;",
+        "TokenLive": "60",
+        "RefreshTokenLive": "10080",
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "launchBrowser": true,
+      "launchUrl": "https://localhost:7187/swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "https://localhost:7187;http://localhost:5281",
+        "DbConnection": "Server=192.168.1.38;Database=rofims;User Id=sqladmin;Password=B@ngl@d3sh;Encrypt=false;TrustServerCertificate=false;MultipleActiveResultSets=true;",
+        "EmailConnectionString": "endpoint=https://emailinfinity.unitedstates.communication.azure.com/;accesskey=6DfG389pbOdU6pPw6Qj55smnoZErFNjNhKVnAvCxJz9xr6O2G0M9JQQJ99AFACULyCpXjjMgAAAAAZCSTMML",
+        "RefreshTokenLive": "10080",
+        "TokenLive": "60"
+      },
+      "distributionName": ""
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:39205",
+      "sslPort": 44395
+    }
+  }
+}

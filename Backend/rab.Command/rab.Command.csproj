@@ -1,0 +1,24 @@
+
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>rab</RootNamespace>
+    <UserSecretsId>f1471b52-a8c1-4a21-a9c8-6d9a9cdd669a</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rab.Model\rab.Model.csproj" />
+  </ItemGroup>
+
+</Project>
+
+
+

@@ -1,0 +1,31 @@
+using rab.Models;
+using System;
+using MediatR;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
+using Microsoft.EntityFrameworkCore;
+using Queries.NoteSheetApproverConfig;
+
+namespace Handler.NoteSheetApproverConfig
+{
+	public class GetNoteSheetApproverConfigOnKeysHandler : IRequestHandler<GetNoteSheetApproverConfigOnKeys, IQueryable<rab.Models.NoteSheetApproverConfig>>
+	{
+		private readonly Entity _db;
+		public GetNoteSheetApproverConfigOnKeysHandler(Entity db)
+		{
+			_db = db;
+		}
+		public async Task<IQueryable<rab.Models.NoteSheetApproverConfig>> Handle(GetNoteSheetApproverConfigOnKeys request, CancellationToken cancellationToken)
+		{
+			try
+			{
+				return _db.NoteSheetApproverConfig.Include(c => c.Details).Where(x => x.ConfigId == request.ConfigId).AsNoTracking();
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+	}
+}

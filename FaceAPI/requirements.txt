@@ -1,0 +1,62 @@
+# ============================================================
+# Face Recognition API — Python dependencies
+# Python 3.10+  |  All packages are free & open-source
+# ============================================================
+
+# --- Web framework / ASGI server ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20          # multipart/form-data (file uploads)
+aiofiles==24.1.0                  # async file I/O for saving photos
+
+# --- Configuration & validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- Face detection / recognition ---
+# NOTE (Windows): insightface has no PyPI wheel and needs a C++ compiler to
+# build. Either install "Microsoft C++ Build Tools" first, OR install a
+# prebuilt wheel (Python 3.10 / 64-bit) BEFORE running this file:
+#   pip install cython numpy==1.26.4
+#   pip install https://github.com/Gourieff/Assets/raw/main/Insightface/insightface-0.7.3-cp310-cp310-win_amd64.whl
+insightface==0.7.3                # ArcFace embeddings (buffalo_l model)
+onnxruntime==1.20.1               # CPU inference backend for InsightFace
+opencv-python-headless==4.10.0.84 # image decode / resize / alignment
+# mtcnn==0.1.1                    # OPTIONAL fallback detector — pulls in
+                                  # TensorFlow/Keras. Disabled by default;
+                                  # buffalo_l already provides SCRFD detection.
+                                  # The code degrades gracefully without it.
+
+# --- Vector search ---
+faiss-cpu==1.9.0.post1            # IVF flat index, cosine via inner product
+numpy==1.26.4                     # pinned <2.0 for insightface/onnx compat
+
+# --- Image handling ---
+pillow==11.0.0
+
+# --- Database (Microsoft SQL Server) ---
+pyodbc==5.2.0                     # requires ODBC Driver 17/18 for SQL Server
+SQLAlchemy==2.0.36
+
+# --- Auth / security ---
+python-jose[cryptography]==3.3.0  # JWT encode/decode
+passlib[bcrypt]==1.7.4            # password hashing (admin users)
+
+# ============================================================
+# NOTES
+# ------------------------------------------------------------
+# 1. mtcnn==0.1.1 pulls in TensorFlow/Keras (large). InsightFace's
+#    buffalo_l already bundles SCRFD detection, so MTCNN is used here
+#    only as an optional fallback detector. If you do NOT need it,
+#    remove the `mtcnn` line and the project still works fully.
+#
+# 2. On Windows you must install the Microsoft ODBC Driver for SQL
+#    Server (18 recommended) separately — it is free:
+#    https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server
+#
+# 3. First run of InsightFace downloads the buffalo_l model (~300MB)
+#    automatically into ~/.insightface/models.
+#
+# 4. faiss-cpu wheels are available for Windows via pip. If pip cannot
+#    find a wheel, use: conda install -c pytorch faiss-cpu
+# ============================================================

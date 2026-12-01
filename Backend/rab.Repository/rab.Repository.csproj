@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>rab</RootNamespace>
+    <UserSecretsId>acde652c-51e5-4e3b-826d-d54aea989c10</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rab.Data\rab.Data.csproj" />
+    <ProjectReference Include="..\rab.Interface\rab.Interface.csproj" />
+    <ProjectReference Include="..\rab.Model\rab.Model.csproj" />
+    <ProjectReference Include="..\rab.Logger\rab.Logger.csproj" />
+    <ProjectReference Include="..\rab.Redis\rab.Redis.csproj" />
+  </ItemGroup>
+
+</Project>
+
+

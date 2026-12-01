@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../rab.Data/rab.Data.csproj" />
+    <ProjectReference Include="../../rab.Query/rab.Query.csproj" />
+    <Compile Include="../../rab.Api/Services/ProfileSpecialViewService.cs" Link="ProfileSpecialViewService.cs" />
+    <Compile Include="../../rab.Api/Filters/ProfileSensitiveDataFilter.cs" Link="ProfileSensitiveDataFilter.cs" />
+    <Compile Include="../../rab.Api/Extensions/ClaimsExtensions.cs" Link="ClaimsExtensions.cs" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+  </ItemGroup>
+</Project>

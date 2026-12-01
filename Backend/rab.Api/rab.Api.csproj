@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>rab</RootNamespace>
+    <UserSecretsId>82983cb1-4823-469c-afae-613e59bb75e2</UserSecretsId>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <NoWarn>$(NoWarn);AD0001</NoWarn>
+  </PropertyGroup>
+
+   <ItemGroup>
+    <!-- CRUD audit logging on the EF Core SaveChanges pipeline. -->
+    <PackageReference Include="Audit.EntityFramework.Core" Version="32.2.0" />
+    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Azure.Communication.Email" Version="1.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <TreatAsUsed>true</TreatAsUsed>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="10.0.1" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.12.5" />
+<PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <!--
+      Hangfire — background job server, SQL storage, dashboard.
+      Hangfire.Core (attributes / IJobCancellationToken) is referenced from rab.Handler
+      so the job classes compile without the API project.
+    -->
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.18" />
+    <PackageReference Include="Hangfire.SqlServer" Version="1.8.18" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rab.Data\rab.Data.csproj" />
+    <ProjectReference Include="..\rab.Command\rab.Command.csproj" />
+    <ProjectReference Include="..\rab.Handler\rab.Handler.csproj" />
+    <ProjectReference Include="..\rab.Interface\rab.Interface.csproj" />
+    <ProjectReference Include="..\rab.Logger\rab.Logger.csproj" />
+    <ProjectReference Include="..\rab.Query\rab.Query.csproj" />
+    <ProjectReference Include="..\rab.Repository\rab.Repository.csproj" />
+    <ProjectReference Include="..\rab.Service\rab.Service.csproj" />
+    <ProjectReference Include="..\rofims.ServiceDefaults\rofims.ServiceDefaults.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="wwwroot\Log\" />
+    <!-- Exclude log folder from Content/StaticWebAssets so build does not lock log files -->
+    <Content Remove="wwwroot\Log\**\*" />
+    <None Remove="wwwroot\Log\**\*" />
+  </ItemGroup>
+</Project>
+
+

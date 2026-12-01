@@ -1,0 +1,19 @@
+# Secrets / environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# App storage (photos, FAISS index, logs)
+storage/
+
+# InsightFace model cache (downloaded at runtime)
+~/.insightface/
+
+# IDE
+.vscode/
+.idea/

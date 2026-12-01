@@ -1,0 +1,42 @@
+
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>rab</RootNamespace>
+    <UserSecretsId>89cd67a7-3045-4d4c-8b0d-33b95903fda7</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="CommonCode\GetCommonCodeParentalInfoHandler.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Job attributes + IJobCancellationToken used by MovementStatusJob.
+      Full server / dashboard / SQL storage are wired in rab.Api (PR 1).
+    -->
+    <PackageReference Include="Hangfire.Core" Version="1.8.18" />
+    <!-- Excel template generation + bulk import parsing (MIT licensed). -->
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+  </ItemGroup>
+
+   <ItemGroup>
+    <ProjectReference Include="..\rab.Command\rab.Command.csproj" />
+    <ProjectReference Include="..\rab.Data\rab.Data.csproj" />
+    <ProjectReference Include="..\rab.Interface\rab.Interface.csproj" />
+    <ProjectReference Include="..\rab.Model\rab.Model.csproj" />
+    <ProjectReference Include="..\rab.Query\rab.Query.csproj" />
+  </ItemGroup>
+
+</Project>
+
+
+

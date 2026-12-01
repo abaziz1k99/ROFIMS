@@ -1,0 +1,197 @@
+<p-toast position="top-center" />
+<p-confirmDialog />
+<p-fluid>
+  <div class="card">
+    <div class="font-semibold text-xl mb-5">{{ editingRoleId ? 'Edit Role' : 'Add Role' }}</div>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+
+      <!-- Role name -->
+      <div class="field">
+        <label for="roleName" class="block mb-2 font-semibold">Role name <span class="text-red-500">*</span></label>
+        <input
+          pInputText
+          id="roleName"
+          formControlName="name"
+          placeholder="e.g. Regional manager"
+          class="w-full"
+        />
+        <small class="text-color-secondary block mt-1">Shown to admins when assigning users. Keep it short.</small>
+        @if (form.get('name')?.invalid && form.get('name')?.touched) {
+          <small class="text-red-500 block mt-1">Role name is required</small>
+        }
+      </div>
+
+      <!-- User management access — editable by anyone with access to this page. -->
+      <div class="field">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+          <div class="leading-tight">
+            <div class="font-semibold mb-1">User management access</div>
+            <p class="text-sm text-color-secondary m-0">Which users can members of this role see and manage?</p>
+          </div>
+          <div class="flex gap-2">
+            <p-button
+              label="No access"
+              size="small"
+              severity="secondary"
+              [outlined]="true"
+              [fluid]="false"
+              type="button"
+              [disabled]="!canSave"
+              (onClick)="setNoAccess()"
+            />
+            <p-button
+              label="Full access"
+              icon="pi pi-star"
+              size="small"
+              [outlined]="!gridIsFullAccess"
+              [fluid]="false"
+              type="button"
+              [disabled]="!canSave"
+              (onClick)="setFullAccess()"
+            />
+          </div>
+        </div>
+
+        <div class="access-grid-wrap">
+          <table class="access-grid">
+            <thead>
+              <tr>
+                <th class="target-col">
+                  <div class="flex items-center gap-3">
+                    <span class="w-5 shrink-0"></span>
+                    <span>Target role</span>
+                  </div>
+                </th>
+                @for (a of actions; track a.field) {
+                  <th>{{ a.shortLabel }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of gridRows; track row.targetRoleId) {
+                <tr [class.all-roles-row]="row.isAllRoles">
+                  <td class="target-col">
+                    <div class="flex items-center gap-3">
+                      <!-- Row select-all: ticks every action for this target role -->
+                      <p-checkbox
+                        [binary]="true"
+                        [ngModel]="isRowChecked(row.targetRoleId)"
+                        [ngModelOptions]="{ standalone: true }"
+                        [disabled]="!canSave || isRowFullyInherited(row.targetRoleId)"
+                        [ariaLabel]="'Every action — ' + (row.isAllRoles ? 'All roles' : row.label)"
+                        (onChange)="onRowToggle(row.targetRoleId, $event.checked)"
+                      />
+                      <span>
+                        @if (row.isAllRoles) {
+                          <i class="pi pi-star-fill text-primary text-xs mr-1"></i>
+                          <span class="font-semibold">All roles</span>
+                          <span class="text-color-secondary text-xs ml-1">(incl. future)</span>
+                        } @else {
+                          <span>{{ row.label }}</span>
+                          @if (row.isSelf) {
+                            <span class="text-color-secondary text-xs ml-1">(this role)</span>
+                          }
+                        }
+                      </span>
+                    </div>
+                  </td>
+                  @for (a of actions; track a.field) {
+                    <td [pTooltip]="isInherited(row.targetRoleId, a.field) ? 'Granted by All roles' : ''" tooltipPosition="top">
+                      <p-checkbox
+                        [binary]="true"
+                        [ngModel]="isChecked(row.targetRoleId, a.field)"
+                        [ngModelOptions]="{ standalone: true }"
+                        [disabled]="!canSave || isInherited(row.targetRoleId, a.field)"
+                        [ariaLabel]="a.label + ' — ' + (row.isAllRoles ? 'All roles' : row.label)"
+                        (onChange)="onCellChange(row.targetRoleId, a.field, $event.checked)"
+                      />
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <small class="text-color-secondary block mt-2">
+          The box next to a role ticks every action for it. Any action also gives View.
+          Ticks on <b>All roles</b> apply to every role, including roles added later.
+          @if (!editingRoleId) {
+            To let this role manage its own members, edit it after saving.
+          }
+        </small>
+      </div>
+
+      <!-- Self-service password reset toggle row -->
+      <div class="flex items-start justify-between gap-4 pt-4 border-t border-surface">
+        <div class="leading-tight">
+          <div class="font-semibold">Self-service password reset</div>
+          <div class="text-sm text-color-secondary">
+            Members can use the "Forgot password" link on the login screen.
+            When off, an administrator must reset their password.
+          </div>
+        </div>
+        <p-toggleswitch formControlName="canSelfResetPassword" />
+      </div>
+
+      <!-- Footer buttons -->
+      <div class="flex justify-end items-center gap-2 pt-4 border-t border-surface">
+        @if (editingRoleId) {
+          <p-button label="Cancel" severity="secondary" [outlined]="true" type="button" (onClick)="onReset()" [disabled]="isSubmitting" />
+        } @else {
+          <p-button label="Cancel" severity="secondary" [outlined]="true" type="button" (onClick)="onReset()" [disabled]="isSubmitting || form.pristine" />
+        }
+        <p-button
+          [label]="editingRoleId ? 'Update role' : 'Add role'"
+          type="submit"
+          [loading]="isSubmitting"
+          [disabled]="form.invalid || isSubmitting || !canSave"
+        />
+      </div>
+    </form>
+  </div>
+
+  <div class="card mt-4">
+    <div class="font-semibold text-lg mb-4">Roles</div>
+    <p-table [value]="roles" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 5%">#</th>
+          <th>Role Name</th>
+          <th style="width: 18%">User Access</th>
+          <th style="width: 12%">Self Reset</th>
+          <th style="width: 12%">Action</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-role let-rowIndex="rowIndex">
+        <tr>
+          <td>{{ rowIndex + 1 }}</td>
+          <td>{{ role.name }}</td>
+          <td>
+            <p-tag
+              [severity]="getAccessSummary(role).severity"
+              [value]="getAccessSummary(role).text"
+              [pTooltip]="getAccessTooltip(role)"
+              [escape]="false"
+              tooltipPosition="top"
+            />
+          </td>
+          <td>
+            @if (role.canSelfResetPassword === false) {
+              <p-tag severity="danger" value="Not Allow" pTooltip="Users in this role can't use Forgot Password — admin-assisted reset only" tooltipPosition="top" />
+            } @else {
+              <p-tag severity="success" value="Allowed" pTooltip="Users in this role can use the Forgot Password link" tooltipPosition="top" />
+            }
+          </td>
+          <td>
+            <button pButton icon="pi pi-pencil" [class.perm-hidden]="!canUpdate" (click)="onEdit(role)" pTooltip="Edit"></button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5">No roles found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-fluid>
